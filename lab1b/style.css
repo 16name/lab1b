@@ -1,0 +1,143 @@
+/* =========================================
+   BREAKPOINTS (Task 5)
+   mobile-first base: 320px and up (default)
+   tablet: @media (min-width: 600px)
+   desktop: @media (min-width: 1024px)
+   ========================================= */
+
+/* Task 1: CSS Architecture & Custom Properties */
+:root {
+    --color-primary: #1a1a2e;
+    --color-secondary: #16213e;
+    --color-accent: #e8d5b7;
+    --color-text: #333333;
+    --color-muted: #666666;
+    --color-surface: #f5f4f0;
+    --color-white: #ffffff;
+    --color-bg-alt: #eeeeee;
+    
+    --font-body: 'Segoe UI', system-ui, sans-serif;
+    --font-heading: 'Georgia', serif;
+    
+    --space-sm: 0.5rem;
+    --space-md: 1.5rem;
+    --space-lg: 3rem;
+}
+
+/* Task 1: Reset block */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+/* Task 2: Typography & Box Model */
+h1, h2, h3 { font-family: var(--font-heading); margin-bottom: var(--space-md); color: var(--color-primary); }
+p { margin-bottom: var(--space-md); }
+
+header, nav, main, footer {
+    padding: var(--space-md); /* padding used for spacing (Task 2) */
+}
+
+/* Task 3: Navigation & Header with Flexbox */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-primary);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--color-white);
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s;
+    padding: var(--space-sm);
+    border-radius: 4px; /* Task 2: border-radius */
+}
+
+.nav-links a:hover { background-color: var(--color-secondary); color: var(--color-accent); }
+.nav-links a.active { border-bottom: 2px solid var(--color-accent); }
+
+/* Task 4: Page Layout with CSS Grid */
+.page-cards, .project-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile first */
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--color-white);
+    padding: var(--space-md);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Task 2: box-shadow */
+    transition: transform 0.2s ease;
+}
+
+.card:hover { transform: translateY(-4px); } /* Task 4: lift effect */
+
+/* Task 6: Form Styling & Visual Polish */
+form input, form textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-muted);
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+form input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-accent); /* Task 6: :focus state */
+}
+
+button {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+button:hover { background-color: var(--color-secondary); }
+button:active { transform: scale(0.97); }
+
+/* Task 6: Pseudo-elements & Zebra Stripes */
+blockquote::before { content: '"'; font-size: 2em; color: var(--color-accent); }
+tbody tr:nth-child(even) { background-color: var(--color-bg-alt); } /* Zebra stripes */
+
+/* Task 5: Media Queries (Responsive Design) */
+@media (min-width: 600px) {
+    .page-cards { grid-template-columns: repeat(2, 1fr); }
+    .sidebar-layout { display: grid; grid-template-columns: 1fr 280px; gap: var(--space-md); }
+}
+
+@media (min-width: 1024px) {
+    .page-cards { grid-template-columns: repeat(3, 1fr); }
+    .container { max-width: 1200px; margin: 0 auto; }
+}
+
+img { max-width: 100%; height: auto; display: block; }
